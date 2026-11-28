@@ -21,6 +21,20 @@ class AppConstants {
     return NumberFormat('#,##0', 'es_CO').format(valor);
   }
 
+  // Genera una clave estable para identificar un día en Firestore.
+  static String crearClaveFechaIndice(DateTime fecha) {
+    final anio = fecha.year.toString();
+    final mes = fecha.month.toString().padLeft(2, '0');
+    final dia = fecha.day.toString().padLeft(2, '0');
+
+    return '$anio$mes$dia';
+  }
+
+  // Normaliza una fecha a las 00:00 del día correspondiente.
+  static DateTime normalizarFechaIndice(DateTime fecha) {
+    return DateTime(fecha.year, fecha.month, fecha.day);
+  }
+
   static String formatearFecha(DateTime fecha) {
     final ahora = DateTime.now();
     final hoy = DateTime(ahora.year, ahora.month, ahora.day);
@@ -121,4 +135,43 @@ class AppConstants {
   };
 
   static const bancos = ['nequi', 'bancolombia', 'davivienda', 'otro'];
+
+  // Convierte los documentos antiguos al nuevo formato.
+  static String obtenerEstado(Map<String, dynamic>? data) {
+    final estado = data?['estado_entrega'];
+
+    if (estado == 'no_entregado' ||
+        estado == 'pendiente' ||
+        estado == 'entregado') {
+      return estado;
+    }
+
+    // Compatibilidad con documentos anteriores.
+    return data?['entregado'] == true ? 'entregado' : 'no_entregado';
+  }
+
+  static String siguienteEstado(String estadoActual) {
+    switch (estadoActual) {
+      case 'no_entregado':
+        return 'pendiente';
+
+      case 'pendiente':
+        return 'entregado';
+
+      case 'entregado':
+      default:
+        return 'no_entregado';
+    }
+  }
+
+  static String obtenerNombreEstadoEntrega(String estado) {
+    switch (estado) {
+      case 'entregado':
+        return 'Entregado';
+      case 'pendiente':
+        return 'Pendiente';
+      default:
+        return 'No entregado';
+    }
+  }
 }
