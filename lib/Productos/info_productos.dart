@@ -167,10 +167,8 @@ class _InfoProductosState extends State<InfoProductos> {
                         fadeOutDuration: Duration(milliseconds: 200),
                         memCacheHeight: (500 * dpr)
                             .round(), // opcional para pantallas HD
-                        // maxHeightDiskCache: (490 * dpr.toInt()),
                         useOldImageOnUrlChange: true,
                         filterQuality: FilterQuality.low,
-                        // imageUrl: imagenUrl,
                         imageUrl: getOptimizedCloudinaryUrl(
                           imagenUrl,
                           height: 500,
