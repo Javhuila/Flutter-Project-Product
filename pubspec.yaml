@@ -39,6 +39,7 @@ dependencies:
   connectivity_plus: ^6.0.0
   convex_bottom_bar: ^3.2.0
   cupertino_icons: ^1.0.8
+  file_saver: ^0.4.0
   firebase_core: ^4.0.0
   firebase_auth: ^6.0.1
   fl_chart: ^1.0.0
