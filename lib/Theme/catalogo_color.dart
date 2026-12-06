@@ -121,6 +121,24 @@ class PaletasDeColores {
     }
   }
 
+  static Color getColorEstadoEntrega({
+    required String estado,
+    required ThemeData theme,
+    required ColorCatalogo catalogo,
+  }) {
+    switch (estado) {
+      case 'entregado':
+        return theme.colorScheme.onTertiaryFixedVariant;
+
+      case 'pendiente':
+        return theme.colorScheme.onTertiary;
+
+      case 'no_entregado':
+      default:
+        return theme.colorScheme.tertiary;
+    }
+  }
+
   static ThemeData getLightTheme(ColorCatalogo catalogo) {
     if (catalogo == ColorCatalogo.azul) {
       const colorScheme = ColorScheme(
@@ -138,6 +156,9 @@ class PaletasDeColores {
         // Nuevo
         scrim: azulFuerte,
         surfaceContainerHighest: azulOscuro,
+        tertiary: Colors.red,
+        onTertiary: naranjaOscuro,
+        onTertiaryFixedVariant: Colors.green,
       );
 
       return ThemeData(
@@ -323,6 +344,9 @@ class PaletasDeColores {
         onSurface: Colors.white,
         error: Colors.redAccent,
         onError: Colors.black,
+        tertiary: Colors.red,
+        onTertiary: amarilloDorado,
+        onTertiaryFixedVariant: Colors.green,
       );
 
       return ThemeData(
