@@ -12,6 +12,10 @@ import 'package:flutter_project_product/Layout/BottomNavigatorBar/settings_accou
 import 'package:flutter_project_product/Layout/BottomNavigatorBar/dashboard.dart';
 import 'package:flutter_project_product/Pedidos/pedidos.dart';
 import 'package:flutter_project_product/Productos/productos.dart';
+import 'package:provider/provider.dart';
+
+import '../Theme/tamano_fuente.dart';
+import '../Theme/theme_provider.dart';
 
 class IniLayout extends StatefulWidget {
   const IniLayout({super.key});
@@ -98,6 +102,16 @@ class _IniLayoutState extends State<IniLayout> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final themeProvider = context.watch<ThemeProvider>();
+
+    final scale = ResponsiveDimensions.scale(context);
+
+    final cardHeight = ResponsiveDimensions.cardHeight(
+      context,
+      themeProvider.fontSize,
+    );
+
+    final horizontalPadding = ResponsiveDimensions.spacing(context, 40);
     final navigator = Navigator.of(context);
     return Scaffold(
       appBar: AppBar(
@@ -112,24 +126,29 @@ class _IniLayoutState extends State<IniLayout> {
       body: SingleChildScrollView(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 8),
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontalPadding,
+              vertical: ResponsiveDimensions.spacing(context, 8),
+            ),
             child: Column(
               children: [
-                const SizedBox(height: 30),
+                SizedBox(height: 30 * scale),
                 Text(
                   _isLoading
                       ? 'Bienvenid@ nombre del usuario'
                       : 'Bienvenid@ ${nombre ?? "Usuario"}',
-                  style: const TextStyle(fontSize: 30),
+                  style: TextStyle(
+                    fontSize: ResponsiveDimensions.size(context, 30),
+                  ),
                 ),
-                const SizedBox(height: 30),
+                SizedBox(height: 30 * scale),
                 GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  crossAxisSpacing: 16,
-                  mainAxisSpacing: 16,
-                  childAspectRatio: 1,
+                  crossAxisSpacing: 16 * scale,
+                  mainAxisSpacing: 16 * scale,
+                  mainAxisExtent: cardHeight,
                   children: [
                     DashboardCard(
                       title: "Pedidos",
@@ -294,6 +313,12 @@ class _DashboardCardState extends State<DashboardCard>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final radius = ResponsiveDimensions.radius(context, 20);
+    final spacing = ResponsiveDimensions.spacing(context, 10);
+
+    final titleSize = ResponsiveDimensions.size(context, 16);
     return InkWell(
       borderRadius: BorderRadius.circular(20),
       child: GestureDetector(
@@ -311,9 +336,10 @@ class _DashboardCardState extends State<DashboardCard>
           scale: _pressed ? 0.95 : 1,
           duration: const Duration(milliseconds: 150),
           child: Container(
+            padding: EdgeInsets.all(ResponsiveDimensions.spacing(context, 8)),
             decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(20),
+              color: theme.cardColor,
+              borderRadius: BorderRadius.circular(radius),
               boxShadow: [
                 BoxShadow(
                   blurRadius: 8,
@@ -327,15 +353,15 @@ class _DashboardCardState extends State<DashboardCard>
               mainAxisSize: MainAxisSize.min,
               children: [
                 buildAnimatedIcon(widget.icon),
-                const SizedBox(height: 10),
+                SizedBox(height: spacing),
                 Flexible(
                   child: Text(
                     widget.title,
                     maxLines: 2,
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 18,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      fontSize: titleSize,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
