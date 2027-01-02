@@ -5,9 +5,7 @@ import '../../repositories/mapa/sector_repository.dart';
 
 class ZonaService {
   final ZonaRepository _zonaRepository = ZonaRepository();
-
   final MunicipioRepository _municipioRepository = MunicipioRepository();
-
   final SectorRepository _sectorRepository = SectorRepository();
 
   // --------------------------------------------------
